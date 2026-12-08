@@ -15,13 +15,27 @@ find_package(control_toolbox REQUIRED)
 find_package(tf2 REQUIRED)
 find_package(tf2_geometry_msgs REQUIRED)
 find_package(sensor_msgs REQUIRED)
+find_package(std_msgs REQUIRED)
+find_package(std_srvs REQUIRED)
+find_package(nav2_msgs REQUIRED)
+find_package(rclcpp_action REQUIRED)
+find_package(nlohmann_json REQUIRED)
 
-add_executable(trajectory_controller_node src/trajectory_controller_node.cpp)
-ament_target_dependencies(trajectory_controller_node
-  rclcpp geometry_msgs nav_msgs tf2 tf2_ros control_toolbox sensor_msgs)
+add_executable(planner_node src/planner_node.cpp)
+ament_target_dependencies(planner_node rclcpp std_msgs std_srvs)
+target_link_libraries(planner_node nlohmann_json::nlohmann_json)
 
-install(TARGETS trajectory_controller_node
-  DESTINATION lib/${PROJECT_NAME})
+add_executable(navegation_bridge src/navegation_bridge.cpp)
+ament_target_dependencies(navegation_bridge rclcpp rclcpp_action geometry_msgs nav2_msgs std_msgs)
+target_link_libraries(navegation_bridge nlohmann_json::nlohmann_json)
+
+add_executable(obstacle_handler src/obstacle_handler.cpp)
+ament_target_dependencies(obstacle_handler rclcpp geometry_msgs sensor_msgs std_msgs)
+
+install(
+  TARGETS planner_node navegation_bridge obstacle_handler
+  DESTINATION lib/${PROJECT_NAME}
+)
 
 install(
   DIRECTORY launch urdf config meshes
