@@ -35,6 +35,16 @@ def generate_launch_description():
     auto_start = LaunchConfiguration("auto_start")
     goal_frame = LaunchConfiguration("goal_frame")
 
+    # --- Spawn do robo (sem SLAM, pois usamos o mapa salvo com Nav2) ---
+    spawn_robot = IncludeLaunchDescription(
+        PythonLaunchDescriptionSource(
+            PathJoinSubstitution(
+                [FindPackageShare("robo-vasco"), "launch", "spawn.launch.py"]
+            )
+        ),
+        launch_arguments={"use_slam": "false"}.items(),
+    )
+
     # --- Nav2 (equivalente ao run_nav2.sh) ---
     nav2_bringup = IncludeLaunchDescription(
         PythonLaunchDescriptionSource(
@@ -65,7 +75,7 @@ def generate_launch_description():
         output="screen",
         parameters=[{
             "use_sim_time": use_sim_time,
-            "stop_distance": 0.65,
+            "stop_distance": 0.4,
             "front_angle_deg": 45.0,
             "emergency_stop": True,
         }],
@@ -73,6 +83,7 @@ def generate_launch_description():
 
     return LaunchDescription([
         use_sim_time_arg, auto_start_arg, goal_frame_arg, map_arg, params_arg,
+        spawn_robot,
         nav2_bringup,
         planner_node, navegation_bridge, obstacle_handler,
     ])
