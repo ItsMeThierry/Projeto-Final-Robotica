@@ -16,7 +16,7 @@ from launch_ros.actions import Node
 def generate_launch_description():
     pkg_share = get_package_share_directory("robo-vasco")
     urdf_path = os.path.join(pkg_share, "urdf")
-    urdf_file = os.path.join(pkg_share, "urdf", "vasco_robot.urdf")
+    urdf_file = os.path.join(pkg_share, "urdf", "robo-vasco.urdf")
     pid_config = os.path.join(pkg_share, "config", "trajectory_params.yaml")
     ekf_config = os.path.join(pkg_share, "config", "ekf.yaml")
 
