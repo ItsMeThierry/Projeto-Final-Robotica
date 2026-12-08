@@ -22,7 +22,7 @@ ekf_filter_node:
     odom0_config: [false, false, false,   # x, y, z (posição)
                    false, false, false,   # roll, pitch, yaw (orientação)
                    true,  true,  false,   # vx, vy, vz (velocidade linear)
-                   false, false, true,    # vroll, vpitch, vyaw (velocidade angular)
+                   false, false, false,    # vroll, vpitch, vyaw (velocidade angular)
                    false, false, false]   # ax, ay, az (aceleração linear)
     odom0_queue_size: 10
     odom0_nodelay: false
@@ -35,7 +35,7 @@ ekf_filter_node:
                   false, false, true,    # roll, pitch, yaw (usar false se houver drift excessivo)
                   false, false, false,   # vx, vy, vz
                   false, false, true,    # vroll, vpitch, vyaw
-                  true,  false, false]   # ax, ay, az (usar false se houver muito ruído)
+                  false, false, false]   # ax, ay, az (usar false se houver muito ruído)
     imu0_queue_size: 10
     imu0_nodelay: false
     imu0_differential: false
