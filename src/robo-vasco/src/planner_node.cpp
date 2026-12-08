@@ -138,7 +138,7 @@ private:
         task.id = t.value("id", "");
         task.type = t.value("type", "");
         task.station = t.value("station", "");
-        task.completed = t.value("completed", false);
+        task.completed = t.value("completed", false) || completed_tasks_.count(task.id) > 0;
         if (t.contains("depends_on") && t["depends_on"].is_array()) {
           for (const auto & dep : t["depends_on"]) {
             task.depends_on.push_back(dep.get<std::string>());
@@ -158,7 +158,7 @@ private:
     if ((!blocked_stations_.empty() || reason == "dynamic_event") && !replanned_) {
       replanned_ = true;
       handle_replan();
-    } else if (!plan_submitted_ && !tasks_.empty()) {
+    } else if (challenge_started_ && !plan_submitted_ && !tasks_.empty()) {
       submit_optimal_plan();
       if (!dispatch_timer_) {
         dispatch_timer_ = this->create_wall_timer(
@@ -192,6 +192,7 @@ private:
           if (tasks_[current_task_id_].station == station) {
             send_complete(current_task_id_);
             tasks_[current_task_id_].completed = true;
+            completed_tasks_.insert(current_task_id_);
             current_task_id_.clear();
             dispatch_next_task();
           }
@@ -387,6 +388,7 @@ private:
 
   std::map<std::string, Station> stations_;
   std::map<std::string, Task> tasks_;
+  std::set<std::string> completed_tasks_;
   std::set<std::string> blocked_stations_;
   std::vector<std::string> planned_order_;
   std::string current_task_id_;
